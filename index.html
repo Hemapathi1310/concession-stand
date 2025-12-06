@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Cart</title>
+    <style>
+        :root {
+            --bg1: #0f172a;
+            --bg2: #1e293b;
+            --panel: #0b1220;
+            --text: #e5e7eb;
+            --muted: #94a3b8;
+            --accent: #22c55e;
+            --border: #334155;
+            --danger: #ef4444
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--text);
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+            background: radial-gradient(1200px 800px at 10% 10%, #0b1220 0%, var(--bg1) 45%, var(--bg2) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 900px;
+            background: rgba(2, 6, 23, .6);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, .4)
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(135deg, #0b1220, #0a0f1c)
+        }
+
+        .logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: radial-gradient(circle at 30% 30%, #fbbf24, #ef4444);
+            font-size: 22px
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 18px
+        }
+
+        .header .sub {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 2px
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            padding: 16px
+        }
+
+        @media (max-width:840px) {
+            .content {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .card {
+            background: rgba(17, 24, 39, .55);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px
+        }
+
+        .section-title {
+            margin: 0 0 10px;
+            color: var(--muted);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: .4px
+        }
+
+        .form {
+            display: grid;
+            gap: 10px
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 140px auto;
+            gap: 8px
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #0a1020;
+            color: var(--text)
+        }
+
+        .btn {
+            cursor: pointer;
+            border: 1px solid var(--border);
+            color: var(--text);
+            background: #0b1220;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: transform .05s, border-color .2s
+        }
+
+        .btn:hover {
+            border-color: #475569
+        }
+
+        .btn:active {
+            transform: translateY(1px)
+        }
+
+        .btn.primary {
+            background: linear-gradient(180deg, #16a34a, #15803d);
+            border-color: #166534
+        }
+
+        .btn.danger {
+            background: linear-gradient(180deg, #dc2626, #b91c1c);
+            border-color: #7f1d1d
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            border-radius: 10px
+        }
+
+        thead {
+            background: #0f172a
+        }
+
+        th,
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            text-align: left
+        }
+
+        tbody tr:hover {
+            background: rgba(30, 41, 59, .35)
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap
+        }
+
+        .total {
+            font-size: 16px
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .empty {
+            padding: 12px;
+            border: 1px dashed var(--border);
+            border-radius: 10px;
+            color: var(--muted);
+            text-align: center
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <div class="header">
+            <div class="logo">🛒</div>
+            <div>
+                <h1>Shopping Cart</h1>
+                <div class="sub">Add items, view your cart, and see the total instantly</div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="card">
+                <div class="section-title">Add Item</div>
+                <form id="form" class="form">
+                    <div class="row">
+                        <input id="item" type="text" placeholder="Item name (e.g., Apples)" required />
+                        <input id="price" type="number" step="0.01" min="0" placeholder="Price (₹)" required />
+                        <button class="btn primary" type="submit">Add</button>
+                    </div>
+                    <div class="muted">Tip: Use decimals for paise, e.g., 49.99</div>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="section-title">Cart</div>
+                <div id="empty" class="empty">Your cart is empty.</div>
+                <table id="table" style="display:none">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th style="width:140px">Price</th>
+                            <th style="width:80px">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody"></tbody>
+                </table>
+                <div class="footer">
+                    <div class="total">Total: <strong id="total">₹0.00</strong></div>
+                    <div class="muted" id="count">0 items</div>
+                    <div style="display:flex;gap:8px">
+                        <button class="btn" id="clear">Clear</button>
+                        <button class="btn primary" id="checkout">Checkout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const state = { cart: [] };
+
+        const form = document.getElementById('form');
+        const itemInput = document.getElementById('item');
+        const priceInput = document.getElementById('price');
+        const tbody = document.getElementById('tbody');
+        const totalEl = document.getElementById('total');
+        const countEl = document.getElementById('count');
+        const clearBtn = document.getElementById('clear');
+        const checkoutBtn = document.getElementById('checkout');
+        const table = document.getElementById('table');
+        const empty = document.getElementById('empty');
+
+        function fmt(n) { return `₹${Number(n).toFixed(2)}`; }
+
+        function render() {
+            tbody.innerHTML = '';
+            if (state.cart.length === 0) {
+                table.style.display = 'none';
+                empty.style.display = 'block';
+            } else {
+                table.style.display = 'table';
+                empty.style.display = 'none';
+            }
+
+            state.cart.forEach((c, i) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+          <td>🧺 ${c.item}</td>
+          <td>${fmt(c.price)}</td>
+          <td><button class="btn danger" data-remove="${i}">Remove</button></td>
+        `;
+                tbody.appendChild(tr);
+            });
+
+            const total = state.cart.reduce((s, c) => s + Number(c.price), 0);
+            totalEl.textContent = fmt(total);
+            countEl.textContent = `${state.cart.length} item${state.cart.length !== 1 ? 's' : ''}`;
+        }
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            const name = itemInput.value.trim();
+            const price = Number(priceInput.value);
+            if (!name || isNaN(price)) return;
+            state.cart.push({ item: name, price });
+            itemInput.value = '';
+            priceInput.value = '';
+            render();
+        });
+
+        document.addEventListener('click', e => {
+            const t = e.target;
+            if (t.matches('[data-remove]')) {
+                const idx = Number(t.getAttribute('data-remove'));
+                state.cart.splice(idx, 1);
+                render();
+            }
+            if (t.id === 'clear') {
+                state.cart = [];
+                render();
+            }
+            if (t.id === 'checkout') {
+                if (!state.cart.length) { alert('Your cart is empty.'); return; }
+                const lines = state.cart.map((c, i) => `${i + 1}. ${c.item} — ${fmt(c.price)}`).join('\n');
+                const total = state.cart.reduce((s, c) => s + Number(c.price), 0);
+                alert(`Items:\n${lines}\n\nTotal: ${fmt(total)}\n\nThank you for shopping! 🛍️`);
+            }
+        });
+
+        render();
+    </script>
+</body>
+
+</html>
